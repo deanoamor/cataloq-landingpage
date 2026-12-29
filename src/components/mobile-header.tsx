@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "./ui";
+import { asset } from "@/lib";
 
 export function MobileHeader({ active, links }: { active: string; links: { href: string; label: string }[] }) {
   const [stuck, setStuck] = useState(false);
@@ -38,7 +39,7 @@ export function MobileHeader({ active, links }: { active: string; links: { href:
         }`}
       >
         <Link href="/">
-          <Image src="/logo-cataloq.svg" alt="Cataloq" width={140} height={35} loading="eager" />
+          <Image src={asset("/logo-cataloq.svg")} alt="Cataloq" width={140} height={35} loading="eager" />
         </Link>
         <button
           type="button"
@@ -61,7 +62,7 @@ export function MobileHeader({ active, links }: { active: string; links: { href:
       >
         <div className="p-5">
           <div className="flex items-center justify-between">
-            <Image src="/logo-cataloq-ink.svg" alt="Cataloq" width={120} height={30} />
+            <Image src={asset("/logo-cataloq-ink.svg")} alt="Cataloq" width={120} height={30} />
             <button type="button" aria-label="Tutup menu" onClick={close} className="grid size-11 cursor-pointer place-items-center rounded-full bg-page">
               <HugeiconsIcon icon={Cancel01Icon} size={20} />
             </button>

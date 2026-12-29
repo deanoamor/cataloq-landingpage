@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
+// Diisi oleh workflow GitHub Pages (mis. "/cataloq-landingpage"); kosong saat lokal.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -12,6 +14,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  ...(basePath && {
+    output: "export",
+    // belum didukung bersama export statis
+    cacheComponents: false,
+    partialPrefetching: false,
+    basePath,
+    trailingSlash: true,
+    images: { unoptimized: true },
+  }),
 };
 
 export default nextConfig;

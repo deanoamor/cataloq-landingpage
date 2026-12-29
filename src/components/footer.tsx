@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button, Container } from "./ui";
+import { asset, bgImage } from "@/lib";
 
 const columns = [
   { title: "Produk", items: ["Kasir (POS)", "Table QR", "Toko Online", "Antrean", "Laporan"] },
@@ -12,7 +13,7 @@ const columns = [
 export function Cta() {
   return (
     <section className="bg-white p-3 md:p-6">
-      <div className="relative overflow-hidden rounded-3xl bg-ink bg-[url(/pattern-cta.svg)] bg-cover bg-center px-6 py-16 text-center text-white md:px-20 md:py-[100px]">
+      <div className="relative overflow-hidden rounded-3xl bg-ink bg-cover bg-center px-6 py-16 text-center text-white md:px-20 md:py-[100px]" style={bgImage("/pattern-cta.svg")}>
         <h2 className="text-4xl font-semibold md:text-[56px] md:leading-[64px]">
           Mulai rapikan pesanan
           <br />
@@ -33,7 +34,7 @@ export function Footer() {
     <footer className="overflow-hidden bg-ink text-white">
       <Container className="grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-[440px_repeat(4,1fr)]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Image src="/logo-toqo.svg" alt="Toqo" width={132} height={40} />
+          <Image src={asset("/logo-toqo.svg")} alt="Toqo" width={132} height={40} />
           <p className="mt-7 max-w-[360px] text-[28px] leading-[38px] font-semibold">Semua pesanan, satu toko.</p>
           <Button tone="brand" className="mt-7 w-46">
             Coba Demo Sekarang

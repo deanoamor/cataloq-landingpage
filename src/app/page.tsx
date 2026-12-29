@@ -6,6 +6,7 @@ import { AntarMock, KasirMock, MejaMock, StokMock, StokTipisMock, TableQrMock, T
 import { Pricing } from "@/components/pricing";
 import { SiteHeader } from "@/components/site-header";
 import { Button, Check, Container, MoreLink } from "@/components/ui";
+import { asset, bgImage } from "@/lib";
 
 const features = [
   { title: "Kasir (POS)", text: "Pesanan, pembayaran, pajak, dan struk selesai dalam satu layar.", Mock: KasirMock },
@@ -51,7 +52,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <div className="relative overflow-hidden bg-brand bg-[url(/pattern-hero.svg)] bg-[length:max(100%,1440px)_auto] bg-top">
+      <div className="relative overflow-hidden bg-brand bg-[length:max(100%,1440px)_auto] bg-top" style={bgImage("/pattern-hero.svg")}>
         <SiteHeader active="/" />
         <div className="mx-auto max-w-[1440px] px-4 pb-10 md:px-10 md:pt-5">
           <div className="relative overflow-hidden rounded-[20px] bg-white p-6 md:p-10 lg:h-[801px]">
@@ -75,7 +76,7 @@ export default function Home() {
               </dl>
             </div>
             <Image
-              src="/dashboard.png"
+              src={asset("/dashboard.png")}
               alt="Dashboard penjualan Cataloq"
               width={822}
               height={1046}

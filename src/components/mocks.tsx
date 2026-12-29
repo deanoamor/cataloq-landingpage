@@ -9,6 +9,7 @@ import {
   TShirtIcon,
   TruckDeliveryIcon,
 } from "@hugeicons/core-free-icons";
+import { asset } from "@/lib";
 
 const panel = "w-full max-w-[400px] rounded-2xl bg-white p-3 sm:p-4 text-left shadow-[0_8px_24px_rgba(28,28,30,0.08)]";
 const pill = "rounded-xl bg-brand-soft px-3 py-1 text-xs font-semibold";
@@ -63,7 +64,7 @@ export function TableQrMock() {
       <Head title="Meja 04" badge="Pindai untuk pesan" />
       <div className="mt-3 flex items-center gap-4">
         <span className="hidden h-[142px] w-[134px] shrink-0 place-items-center rounded-xl border border-line sm:grid">
-          <Image src="/qr.svg" alt="Kode QR meja" width={102} height={102} />
+          <Image src={asset("/qr.svg")} alt="Kode QR meja" width={102} height={102} />
         </span>
         <ul className="flex-1 space-y-1">
           {menu.map(([name, price]) => (

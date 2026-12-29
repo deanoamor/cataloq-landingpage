@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MobileHeader } from "./mobile-header";
 import { StickyBar } from "./sticky-bar";
 import { Button } from "./ui";
+import { asset, bgImage } from "@/lib";
 
 const links = [
   { href: "/", label: "Beranda" },
@@ -15,7 +16,7 @@ export function SiteHeader({ active, sticky }: { active: string; sticky?: boolea
   const bar = (
     <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between gap-4 px-6 lg:px-20">
       <Link href="/" className="lg:w-40">
-        <Image src="/logo-cataloq.svg" alt="Cataloq" width={160} height={40} priority />
+        <Image src={asset("/logo-cataloq.svg")} alt="Cataloq" width={160} height={40} priority />
       </Link>
       <nav className="flex justify-center gap-1">
         {links.map((l) => {
@@ -53,7 +54,7 @@ export function SiteHeader({ active, sticky }: { active: string; sticky?: boolea
 
 export function SubHeader({ active }: { active: string }) {
   return (
-    <div className="bg-brand bg-[url(/pattern-hero.svg)] bg-[length:max(100%,1440px)_auto] bg-top">
+    <div className="bg-brand bg-[length:max(100%,1440px)_auto] bg-top" style={bgImage("/pattern-hero.svg")}>
       <SiteHeader active={active} sticky={active === "/harga"} />
     </div>
   );
