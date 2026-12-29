@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --color-brand: #2563eb;
+  --color-brand-soft: #eff4ff;
+  --color-ink: #1c1c1e;
+  --color-muted: #6c6c6c;
+  --color-page: #f1f1f1;
+  --color-tile: #f4f4f4;
+  --color-line: #e9e9ec;
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-onest);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
