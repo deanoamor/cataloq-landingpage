@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { FeatureNav } from "@/components/feature-nav";
 import { Cta, Footer } from "@/components/footer";
 import { KasirMock, PelangganMock, StokMock, TableQrMock, TokoMock } from "@/components/mocks";
 import { SubHeader } from "@/components/site-header";
@@ -30,6 +30,8 @@ const sections = [
   },
 ];
 
+const navItems = sections.map(({ id, title }) => ({ id, title }));
+
 export default function Fitur() {
   return (
     <>
@@ -41,17 +43,11 @@ export default function Fitur() {
             <br />
             Lebih banyak melayani.
           </h1>
-          <div className="mt-12 flex flex-col gap-12 lg:flex-row">
-            <nav className="flex flex-wrap gap-2 self-start lg:sticky lg:top-6 lg:w-64 lg:flex-col">
-              {sections.map((s) => (
-                <Link key={s.id} href={`#${s.id}`} className="rounded-full bg-white px-5 py-4 text-base font-semibold hover:bg-ink hover:text-white">
-                  {s.title}
-                </Link>
-              ))}
-            </nav>
+          <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:gap-12">
+            <FeatureNav items={navItems} />
             <div className="min-w-0 flex-1 space-y-4">
               {sections.map(({ id, title, text, points, Mock }) => (
-                <section key={id} id={id} className="scroll-mt-6 rounded-3xl bg-white p-2">
+                <section key={id} id={id} className="scroll-mt-24 lg:scroll-mt-6 rounded-3xl bg-white p-2">
                   <div className="p-4 md:p-8">
                     <h2 className="text-[32px] font-semibold">{title}</h2>
                     <p className="mt-2 text-base text-muted">{text}</p>
